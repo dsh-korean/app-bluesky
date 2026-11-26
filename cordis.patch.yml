@@ -1,0 +1,21 @@
+# Bluesky bundle for DSH (@lyngmn/dsh-bluesky).
+# It registers eight tools:
+#   bsky_status         who is logged in, and where the session lives
+#   bsky_profile        a profile (yours by default)
+#   bsky_timeline       your home timeline (needs a session)
+#   bsky_notifications  notifications and unread count (needs a session)
+#   bsky_search         public post search
+#   bsky_thread         one post and its replies
+#   bsky_post           preview, then publish a post, reply, quote, thread or images
+#   bsky_delete         delete one of your posts
+# The app password is entered on this plugin's page and kept in the DSH
+# credential store. Session tokens are kept in ~/.dsh/dsh-bluesky/session.json
+# (0600); they are never written to the settings profile.
+- insert:
+    - id: bluesky
+      name: '@lyngmn/dsh-bluesky'
+      config:
+        # Leave empty to resolve the PDS from the handle's DID document.
+        handle: ''
+        pds: ''
+        defaultLangs: [ko]
