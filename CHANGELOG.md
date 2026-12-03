@@ -1,5 +1,10 @@
 # 변경 기록 — @dsh-korean/app-bluesky
 
+## 0.3.0 — 2026-12-03
+
+- 플러그인 상세 화면 맨 아래에 만든이와 연락처(GitHub·X·Bluesky)를 보여 줘요.
+- README에 설치 단계(`npm install --omit=dev`)와 라이선스를 정리했어요.
+
 ## 0.2.0 — 2026-12-03
 
 - 패키지 이름이 `@dsh-korean/app-bluesky`가 되었어요. 플러그인 id(`bluesky`)와 데이터 폴더(`~/.dsh/dsh-bluesky`)는 그대로라 설정·로그인이 이어져요.

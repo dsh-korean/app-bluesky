@@ -2,6 +2,17 @@
 
 DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로그인하면 세션을 이어서 쓰고, 홈 타임라인·알림·프로필·스레드·검색을 읽고, 글·답글·인용·이미지를 미리보기 후 게시해요.
 
+## 설치
+
+저장소를 받아 필요한 패키지를 내려받은 뒤 DSH에 붙여요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요).
+
+```bash
+git clone https://github.com/dsh-korean/app-bluesky.git ~/dsh-app-bluesky
+cd ~/dsh-app-bluesky && npm install --omit=dev
+dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
+```
+
+그다음 DSH를 완전히 끄고(⌘Q) 다시 켜면 플러그인 화면에 **Bluesky** 카드가 생겨요.
 
 ## 준비
 
@@ -57,7 +68,7 @@ DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로
 - 세션 토큰은 `~/.dsh/dsh-bluesky/session.json`(0600)에 저장해요. `DSH_HOME`이 있으면 그 아래에 만들어요.
 - 게시·삭제 기록은 `~/.dsh/dsh-bluesky/audit.ndjson`에 시각·URI·본문 앞부분·이미지 수만 남겨요. 토큰과 앱 비밀번호는 남기지 않아요.
 - 429(레이트 리밋)는 자동으로 다시 보내지 않고, 기다릴 시간을 알려 줘요.
-- 좋아요·팔로우·DM은 이번 판에 없어요.
+- 좋아요·팔로우·DM은 지원하지 않아요.
 
 ## 요청별 제한
 
@@ -78,35 +89,22 @@ DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로
 
 - 이미지는 10장까지(1~4장은 이미지 그리드, 5~10장은 갤러리), 장당 2,000,000바이트까지예요. 대체 텍스트는 선택이지만 넣으면 접근성이 좋아져요. 동영상은 없어요.
 - 본문은 300그래핌·3,000바이트, 언어 태그는 3개까지예요.
-- 한 계정만 써요. OAuth·다중 계정은 다음 판이에요.
+- 한 계정만 써요. OAuth·여러 계정은 아직 지원하지 않아요.
 - 이미지 EXIF를 지우지 않아요. 위치 정보가 걱정되면 미리 지운 파일을 넣어 주세요.
 - 미리보기 확인은 도구 설명과 `confirm`으로 강제하지만, AI가 확인 없이 `confirm`을 넣는 것까지 막는 보안 경계는 아니에요.
 
-## 개발
-
-```bash
-cd app-bluesky
-npm install
-npm test
-```
-
-저장소를 받아 DSH에 붙여요. 사용자가 직접 실행해요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요).
-
-```bash
-git clone https://github.com/dsh-korean/app-bluesky.git ~/dsh-app-bluesky
-dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
-```
-
-그다음 DSH를 완전히 끄고(⌘Q) 다시 켜요.
-
 ## 만든이
 
-**이영민** (LYNGMN)
+**이영민** (@LYNGMN)
 
 | 어디 | 주소 |
 |---|---|
 | GitHub | [github.com/LYNGMN](https://github.com/LYNGMN) |
 | X | [@LYNGMN](https://x.com/LYNGMN) |
 | Bluesky | [@dev.youngmin.kr](https://bsky.app/profile/dev.youngmin.kr) |
+
+## 라이선스
+
+MIT. Bluesky 이름과 나비 로고는 Bluesky Social의 것이에요.
 
 블루스카이·DeepSeek 공식 플러그인이 아니에요.
