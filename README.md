@@ -6,12 +6,10 @@ DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로
 
 ## 설치
 
-저장소를 받아 필요한 패키지를 내려받은 뒤 DSH에 붙여요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요).
+GitHub에서 이 판을 DSH에 바로 받아요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요). 플러그인이 쓰는 npm 패키지도 함께 받고, 플러그인 상세 화면 **코드 소스**에 이 GitHub 주소가 보여요.
 
 ```bash
-git clone https://github.com/dsh-korean/app-bluesky.git ~/dsh-app-bluesky
-cd ~/dsh-app-bluesky && npm install --omit=dev
-dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
+dsh plugin --profile desktop add github:dsh-korean/app-bluesky#v0.3.3
 ```
 
 그다음 DSH를 완전히 끄고(⌘Q) 다시 켜면 플러그인 화면에 **Bluesky** 카드가 생겨요.

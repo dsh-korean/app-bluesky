@@ -1,6 +1,6 @@
 {
   "name": "@dsh-korean/app-bluesky",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Logs in to Bluesky with an app password, reads your home timeline, notifications, profiles, threads, search and labeler services, and publishes posts, replies, quotes and images. Each request returns up to 100 timeline, notification or search items; threads go 10 deep; posts are limited to 300 graphemes / 3,000 bytes and up to 10 images of 2 MB each (5+ uses a gallery, alt text optional). Post language can be auto-picked by the AI or pinned. Also available as /블루스카이 or /블스 commands. The app password stays in the DSH credential store and every post is previewed before it is sent. Not an official Bluesky or DeepSeek plugin.",
   "author": "이영민 (https://github.com/LYNGMN)",
