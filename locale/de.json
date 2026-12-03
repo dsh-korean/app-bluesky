@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bluesky",
+    "description": "Meldet sich mit einem App-Passwort bei Bluesky an, liest Timeline, Benachrichtigungen, Profile, Threads, Suche und Labeler-Dienste und veröffentlicht Beiträge, Antworten, Zitate und Bilder. Bis zu 100 Einträge pro Abruf (Threads bis Tiefe 10); Beiträge bis 300 Grapheme / 3.000 Bytes und bis zu 10 Bilder je 2 MB (ab 5 als Galerie, Alt-Text optional). Die Beitragssprache wählt die KI automatisch oder sie wird fest eingestellt. Auch per /bluesky oder /bsky nutzbar. Das App-Passwort bleibt im DSH-Anmeldespeicher und jeder Beitrag wird vor dem Senden als Vorschau angezeigt.\n\nKein offizielles Plugin von Bluesky oder DeepSeek.",
+    "detail": "docs/DETAIL.de.md"
+  }
+}

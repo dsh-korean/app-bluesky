@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bluesky",
+    "description": "Inicia sesión en Bluesky con una contraseña de aplicación para consultar tu cronología, notificaciones, perfiles, hilos, búsquedas y etiquetadores, y publicar entradas, respuestas, citas e imágenes. Cada consulta devuelve hasta 100 elementos (hilos hasta profundidad 10); las publicaciones admiten hasta 300 grafemas / 3000 bytes y 10 imágenes de 2 MB cada una (galería desde 5, texto alternativo opcional). El idioma de publicación puede elegirlo la IA o fijarse. También disponible mediante /bluesky o /bsky. La contraseña se guarda en el almacén de credenciales de DSH y todo envío se previsualiza antes de publicarse.\n\nNo es un complemento oficial de Bluesky ni DeepSeek.",
+    "detail": "docs/DETAIL.es.md"
+  }
+}

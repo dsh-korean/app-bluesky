@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bluesky",
+    "description": "Conecta ao Bluesky com uma senha de aplicativo para ler linha do tempo, notificações, perfis, tópicos, busca e serviços de rótulos, e publicar posts, respostas, citações e imagens. Até 100 itens por consulta (tópicos até 10 níveis); posts de até 300 grafemas / 3.000 bytes e até 10 imagens de 2 MB cada (galeria a partir de 5, texto alternativo opcional). O idioma do post pode ser escolhido pela IA ou fixado. Também disponível por /bluesky ou /bsky. A senha fica no cofre do DSH e cada post tem pré-visualização antes do envio.\n\nNão é um plugin oficial do Bluesky ou DeepSeek.",
+    "detail": "docs/DETAIL.pt.md"
+  }
+}

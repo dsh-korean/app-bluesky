@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bluesky",
+    "description": "Connectez-vous à Bluesky avec un mot de passe d'application pour consulter fil d'accueil, notifications, profils, fils de discussion, recherche et services d'étiquetage, et publier messages, réponses, citations et images. Chaque requête renvoie jusqu'à 100 éléments (fils jusqu'à 10 niveaux) ; les publications sont limitées à 300 graphèmes / 3 000 octets et 10 images de 2 Mo (galerie dès 5, texte alternatif facultatif). La langue de publication peut être choisie par l'IA ou fixée. Accessible aussi via /bluesky ou /bsky. Le mot de passe reste dans le coffre DSH et chaque publication est prévisualisée avant envoi.\n\nCeci n'est pas un plugin officiel de Bluesky ou DeepSeek.",
+    "detail": "docs/DETAIL.fr.md"
+  }
+}
