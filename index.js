@@ -1,5 +1,6 @@
 import z from '@deepseek-ai/schemastery'
 import { Bluesky } from './lib/bluesky.js'
+import { registerRoutingPrompt } from './lib/routing.js'
 import { Session } from './lib/session.js'
 import { FileStore, defaultDataDir } from './lib/store.js'
 import { createTools } from './lib/tools.js'
@@ -64,6 +65,7 @@ export function apply(ctx, config = {}) {
       ctx.logger?.warn?.(`bluesky: could not register ${item.name}: ${error?.message ?? error}`)
     }
   }
+  registerRoutingPrompt(ctx)
   return { tools }
 }
 

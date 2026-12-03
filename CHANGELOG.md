@@ -1,5 +1,12 @@
 # 변경 기록 — @dsh-korean/app-bluesky
 
+## 0.2.0 — 2026-12-03
+
+- 패키지 이름이 `@dsh-korean/app-bluesky`가 되었어요. 플러그인 id(`bluesky`)와 데이터 폴더(`~/.dsh/dsh-bluesky`)는 그대로라 설정·로그인이 이어져요.
+- `/` 메뉴에는 **블루스카이** 한 줄만 보이고, 고르면(클릭·Enter·Tab) 검색·타임라인·알림·프로필·스레드·글쓰기·삭제 목록이 펼쳐져요. 줄 앞에 카드와 같은 나비 로고를 붙였어요.
+- 블루스카이 질문에는 웹 검색이나 기억보다 `bsky_*` 도구를 먼저 쓰도록 DSH 시스템 프롬프트(`bluesky:routing`)와 도구 설명에 안내를 넣었어요.
+- `bsky_research`가 라벨러 서비스를 `app.bsky.labeler.service/self`로 확인하고 DID로 중복을 없애며, 조회 시각(`snapshotAt`)을 함께 돌려줘요.
+
 ## 0.1.0 — 2026-11-26
 
 첫 판.

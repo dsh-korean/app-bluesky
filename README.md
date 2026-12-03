@@ -1,4 +1,4 @@
-# 블루스카이 (@lyngmn/dsh-bluesky)
+# Bluesky (@dsh-korean/app-bluesky)
 
 DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로그인하면 세션을 이어서 쓰고, 홈 타임라인·알림·프로필·스레드·검색을 읽고, 글·답글·인용·이미지를 미리보기 후 게시해요.
 
@@ -6,7 +6,7 @@ DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로
 ## 준비
 
 1. Bluesky **설정 → 개인정보 및 보안 → 앱 비밀번호**에서 새 앱 비밀번호를 만들어요. 계정 비밀번호는 쓰지 않아요.
-2. DSH 플러그인 화면의 **블루스카이** 카드에서 핸들(예: `alice.bsky.social`)과 PDS(비우면 핸들에서 자동으로 찾아요), 게시 언어를 정해요.
+2. DSH 플러그인 화면의 **Bluesky** 카드에서 핸들(예: `alice.bsky.social`)과 PDS(비우면 핸들에서 자동으로 찾아요), 게시 언어를 정해요.
 3. 같은 카드의 **앱 비밀번호** 칸에 1번에서 만든 값을 저장해요.
 4. AI에게 `bsky_status`를 실행해 달라고 해요. 로그인되면 핸들·DID·PDS가 보여요.
 
@@ -30,13 +30,13 @@ DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로
 | `bsky_post` | 글·답글·인용·이미지·타래 게시 | 필요 |
 | `bsky_delete` | 내 글 삭제 | 필요 |
 
-"블루스카이에서 라벨러 계정을 조사해서 정리해줘"처럼 여러 단계가 필요한 요청은 `bsky_research`가 게시물 검색, 계정 검색, `app.bsky.labeler.getServices` 판별을 한 번에 해요. 단일 검색은 `bsky_search`로 충분해요. 블루스카이 내용을 물을 때 모델은 웹 검색 대신 이 도구를 먼저 쓰도록 도구 설명에 라우팅 규칙을 넣었어요.
+"블루스카이에서 라벨러 계정을 조사해서 정리해줘"처럼 여러 단계가 필요한 요청은 `bsky_research`가 게시물 검색, 계정 검색, `app.bsky.labeler.getServices` 판별(`app.bsky.labeler.service/self` 확인 및 DID 중복 제거)을 한 번에 해요. 단일 검색은 `bsky_search`, 계정 상세는 `bsky_profile`, 글 답글은 `bsky_thread`로 분기해요. 블루스카이·모더레이션·트렌드 질문에 모델이 `web_search`나 기억 대신 `bsky_*` 도구를 우선 쓰고, 라벨러 표·"검색 시점 기준 스냅샷"·미확인 항목 금지 규칙을 따르도록 도구 설명과 DSH `systemPrompt` 섹션(`bluesky:routing`)에 최우선 라우팅 규칙을 함께 등록해요.
 
 `bsky_post`는 기본이 **미리보기**예요. 본문·글자 수·바이트·이미지·답글/인용 대상·언어를 보여 주고, 사용자가 확인한 뒤 `dryRun:false`와 `confirm:true`를 함께 줄 때만 실제로 써요. `bsky_delete`도 `confirm:true`가 필요해요.
 
 ## 명령
 
-`/블루스카이`, `/블스`, `/bsky`, `/bluesky`를 대소문자 구분 없이 써요. `/` 메뉴의 **블루스카이**에서 같은 동작을 힌트로 골라도 돼요.
+`/블루스카이`, `/블스`, `/bsky`, `/bluesky`를 대소문자 구분 없이 써요. `/` 메뉴에서는 먼저 **블루스카이** 한 줄이 보이고, 고르면(클릭·Enter·Tab) 검색·타임라인·알림·프로필·스레드·글쓰기·삭제 옵션 목록이 다음 단계로 펼쳐져요.
 
 | 명령 | 하는 일 |
 | --- | --- |
@@ -90,12 +90,23 @@ npm install
 npm test
 ```
 
-로컬 작업본을 DSH에 붙이려면 사용자가 직접 실행해요.
+저장소를 받아 DSH에 붙여요. 사용자가 직접 실행해요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요).
 
 ```bash
-dsh plugin --profile desktop add link:/Users/<사용자>/dsh-bluesky
+git clone https://github.com/dsh-korean/app-bluesky.git ~/dsh-app-bluesky
+dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
 ```
 
 그다음 DSH를 완전히 끄고(⌘Q) 다시 켜요.
 
-DeepSeek 공식 플러그인이 아니에요.
+## 만든이
+
+**이영민** (LYNGMN)
+
+| 어디 | 주소 |
+|---|---|
+| GitHub | [github.com/LYNGMN](https://github.com/LYNGMN) |
+| X | [@LYNGMN](https://x.com/LYNGMN) |
+| Bluesky | [@dev.youngmin.kr](https://bsky.app/profile/dev.youngmin.kr) |
+
+블루스카이·DeepSeek 공식 플러그인이 아니에요.

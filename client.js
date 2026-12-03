@@ -1,5 +1,5 @@
 /**
- * Browser half of the Bluesky bundle (@lyngmn/dsh-bluesky).
+ * Browser half of the Bluesky bundle (@dsh-korean/app-bluesky).
  *
  * It adds the bundle's settings card on the Plugins page as one form:
  * - a short status line: handle saved or needed, app password saved or needed;
@@ -19,7 +19,7 @@
  * here, so the settings patch leaves it alone.
  */
 window.__ModuleLoader__.load({
-  id: '@lyngmn/dsh-bluesky',
+  id: '@dsh-korean/app-bluesky',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -28,6 +28,8 @@ window.__ModuleLoader__.load({
     const SETTINGS_NS = 'bluesky'
     const APP_PASSWORDS_URL = 'https://bsky.app/settings/app-passwords'
     const HANDLE_PLACEHOLDER = 'alice.bsky.social'
+    /** Bluesky logo on a 24-unit grid, the same path as icon.svg (https://simpleicons.org/icons/bluesky.svg, CC0 1.0). */
+    const BLUESKY_LOGO_PATH = 'M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.296 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z'
 
     /** Post languages the select offers; `id` is the language tag sent to Bluesky. */
     const LANGUAGES = [
@@ -44,6 +46,8 @@ window.__ModuleLoader__.load({
 
     /** `/블루스카이`, `/블스`, `/bsky`, `/bluesky` — case-insensitive. */
     const COMMAND_ALIASES = ['블루스카이', '블스', 'bsky', 'bluesky']
+    const ROOT_COMMAND = 'bluesky'
+    const DRILL_PREFIXES = COMMAND_ALIASES.map((alias) => `${alias}:`)
     const SEARCH_MODES = new Map([
       ['자동', 'auto'], ['auto', 'auto'],
       ['모두', 'any'], ['전체', 'any'], ['any', 'any'], ['all', 'any'],
@@ -119,6 +123,8 @@ window.__ModuleLoader__.load({
       limit7: '429: 자동 재시도 없이 기다릴 시간을 알려 줘요.',
       // /블루스카이 명령
       'command.name': '블루스카이',
+      'command.detail': '검색·타임라인·알림·프로필·스레드·글쓰기·삭제',
+      'command.prefix': '블루스카이:',
       'command.searchAuto': '검색 · 자동',
       'command.searchAutoDetail': '한국어 검색어면 한국어 글, 아니면 언어 상관없이 찾아요',
       'command.searchKo': '검색 · 한국어만',
@@ -220,6 +226,8 @@ window.__ModuleLoader__.load({
       limit7: '429: no automatic retry; the tool returns how long to wait.',
       // /블루스카이 command
       'command.name': 'Bluesky',
+      'command.detail': 'Search, timeline, notifications, profile, thread, post, delete',
+      'command.prefix': 'bluesky:',
       'command.searchAuto': 'Search · Auto',
       'command.searchAutoDetail': 'Korean query stays Korean; otherwise no language filter',
       'command.searchKo': 'Search · Korean only',
@@ -470,6 +478,35 @@ window.__ModuleLoader__.load({
       return { alias: split.alias, action }
     }
 
+    /** Top-level `/` menu row that drills into the Bluesky action list. */
+    function rootRow(t) {
+      return {
+        id: ROOT_COMMAND,
+        name: ROOT_COMMAND,
+        label: t('command.name'),
+        description: t('command.detail'),
+        hint: t('command.hint'),
+        icon: MenuBlueskyIcon,
+        drill: true
+      }
+    }
+
+    /** The `/` menu row's butterfly: the card's Bluesky logo (Simple Icons, CC0) in the text colour on the menu's 16-unit grid. */
+    function MenuBlueskyIcon({ size = 16, className }) {
+      return h('svg', { viewBox: '0 0 16 16', width: size, height: size, className, 'aria-hidden': true, focusable: 'false', fill: 'currentColor' },
+        h('path', { transform: 'translate(8 8) scale(0.583) translate(-12 -11.8)', d: BLUESKY_LOGO_PATH }))
+    }
+
+    /** Parse `/블루스카이:…`, `/블스:…`, `/bsky:…`, `/bluesky:…` drill queries. */
+    function parseDrillQuery(query) {
+      const text = String(query ?? '').normalize('NFC')
+      const lower = text.toLowerCase()
+      for (const prefix of DRILL_PREFIXES) {
+        if (lower.startsWith(prefix)) return { prefix, rest: text.slice(prefix.length).trim() }
+      }
+      return undefined
+    }
+
     /** Rows of the `/` menu. `name` is required by DSH MenuView; `insert` is what picking claims after `/블루스카이 `. */
     function commandRows(t) {
       return [
@@ -574,18 +611,27 @@ window.__ModuleLoader__.load({
           if (position !== 'leading') return []
           if (signal?.aborted) return []
           const text = String(query ?? '').trim()
-          const rows = commandRows(t)
-          if (text === '') return rows
-          const split = splitCommand(`/${text}`)
-          if (split === undefined) {
-            const folded = fold(text)
-            if (COMMAND_ALIASES.some((alias) => fold(alias).startsWith(folded))) return rows
-            return rows.filter((row) => commandMatches(text, row.label, row.description, row.name, row.section))
+          const drill = parseDrillQuery(text)
+          if (drill !== undefined) {
+            const rows = commandRows(t)
+            return drill.rest === '' ? rows : rows.filter((row) => commandMatches(drill.rest, row.label, row.description, row.name, row.section))
           }
-          if (split.rest === '') return rows
-          return rows.filter((row) => commandMatches(split.rest, row.label, row.description, row.name, row.section))
+          const split = splitCommand(`/${text}`)
+          if (split !== undefined && split.rest !== '') {
+            return commandRows(t).filter((row) => commandMatches(split.rest, row.label, row.description, row.name, row.section))
+          }
+          const root = rootRow(t)
+          if (text === '') return [root]
+          const folded = fold(text)
+          if (COMMAND_ALIASES.some((alias) => fold(alias).startsWith(folded)) || commandMatches(text, root.label, root.description, root.name)) {
+            return [root]
+          }
+          return []
         },
         onPick({ candidate, session }) {
+          if (candidate.name === ROOT_COMMAND) {
+            return { text: `/${t('command.prefix')}`, continue: true }
+          }
           const row = commandRows(t).find((item) => item.name === candidate.name || item.id === candidate.name)
           if (row === undefined) return undefined
           const preset = row.insert.trim()
@@ -631,7 +677,7 @@ window.__ModuleLoader__.load({
             hint: row.hint
           })
         },
-        warm() {}
+        warm() { }
       }
     }
 
@@ -718,59 +764,59 @@ window.__ModuleLoader__.load({
           : h('span', { style: styles.fieldLabel }, t('passwordLabel')),
         showInput
           ? h('input', {
-              id: ids.password,
-              type: 'password',
-              autoComplete: 'new-password',
-              value: draft,
-              placeholder: t('passwordPlaceholder'),
-              disabled: locked,
-              'aria-describedby': ids.passwordHint,
-              onChange: (event) => props.onDraft(event.target.value),
-              style: disabledStyle(styles.input, locked)
-            })
+            id: ids.password,
+            type: 'password',
+            autoComplete: 'new-password',
+            value: draft,
+            placeholder: t('passwordPlaceholder'),
+            disabled: locked,
+            'aria-describedby': ids.passwordHint,
+            onChange: (event) => props.onDraft(event.target.value),
+            style: disabledStyle(styles.input, locked)
+          })
           : null,
         configured && !showInput
           ? h('div', { style: styles.savedBlock },
-              confirming ? h('p', { style: styles.hint }, t('removeConfirm')) : null,
-              h('div', { style: styles.row },
-                confirming ? null : h('span', { style: styles.stateValue }, t('stateSaved')),
-                confirming ? null : h('button', {
-                  type: 'button',
-                  onClick: props.onEdit,
-                  disabled: locked,
-                  style: disabledStyle(styles.secondarySmall, locked)
-                }, t('replacePassword')),
-                h('button', {
-                  type: 'button',
-                  onClick: confirming ? props.onConfirmRemove : props.onRemove,
-                  disabled: locked,
-                  style: disabledStyle(confirming ? styles.dangerSmall : styles.secondarySmall, locked)
-                }, confirming ? t('removeConfirmAction') : t('removePassword')),
-                confirming ? h('button', {
-                  type: 'button',
-                  onClick: props.onCancel,
-                  disabled: working,
-                  style: disabledStyle(styles.secondarySmall, working)
-                }, t('cancel')) : null
-              )
-            )
-          : null,
-        showInput
-          ? h('div', { style: styles.row },
+            confirming ? h('p', { style: styles.hint }, t('removeConfirm')) : null,
+            h('div', { style: styles.row },
+              confirming ? null : h('span', { style: styles.stateValue }, t('stateSaved')),
+              confirming ? null : h('button', {
+                type: 'button',
+                onClick: props.onEdit,
+                disabled: locked,
+                style: disabledStyle(styles.secondarySmall, locked)
+              }, t('replacePassword')),
               h('button', {
                 type: 'button',
-                onClick: props.onSave,
-                disabled: locked || blank,
-                style: disabledStyle(styles.outline, locked || blank)
-              }, saving ? t('saving') : t('savePassword')),
-              editing ? h('button', {
+                onClick: confirming ? props.onConfirmRemove : props.onRemove,
+                disabled: locked,
+                style: disabledStyle(confirming ? styles.dangerSmall : styles.secondarySmall, locked)
+              }, confirming ? t('removeConfirmAction') : t('removePassword')),
+              confirming ? h('button', {
                 type: 'button',
                 onClick: props.onCancel,
                 disabled: working,
                 style: disabledStyle(styles.secondarySmall, working)
-              }, t('cancel')) : null,
-              h('a', { href: APP_PASSWORDS_URL, target: '_blank', rel: 'noreferrer', style: styles.link }, t('link'))
+              }, t('cancel')) : null
             )
+          )
+          : null,
+        showInput
+          ? h('div', { style: styles.row },
+            h('button', {
+              type: 'button',
+              onClick: props.onSave,
+              disabled: locked || blank,
+              style: disabledStyle(styles.outline, locked || blank)
+            }, saving ? t('saving') : t('savePassword')),
+            editing ? h('button', {
+              type: 'button',
+              onClick: props.onCancel,
+              disabled: working,
+              style: disabledStyle(styles.secondarySmall, working)
+            }, t('cancel')) : null,
+            h('a', { href: APP_PASSWORDS_URL, target: '_blank', rel: 'noreferrer', style: styles.link }, t('link'))
+          )
           : null,
         showInput ? h('p', { id: ids.passwordHint, style: styles.hint }, t('passwordHint')) : null,
         writable ? null : h('p', { style: styles.hint }, unavailable ? t('credentialsUnavailable') : t('readOnly')),
@@ -1074,6 +1120,8 @@ window.__ModuleLoader__.load({
         commandAlias,
         splitCommand,
         parseCommandLine,
+        rootRow,
+        parseDrillQuery,
         commandRows,
         buildCommandPrompt,
         createCommandSource,
@@ -1086,7 +1134,7 @@ window.__ModuleLoader__.load({
         ctx.effect(() => ctx.locale.register(NS, { ko, en }), 'bluesky: dictionaries')
         ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
           name: 'plugins.bundle.config',
-          key: '@lyngmn/dsh-bluesky',
+          key: '@dsh-korean/app-bluesky',
           locale: NS,
           inject: () => ({ credentials: ctx.remote.credentials, settings: ctx.remote.settings })
         }, LoginCard))

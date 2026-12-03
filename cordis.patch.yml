@@ -1,4 +1,4 @@
-# Bluesky bundle for DSH (@lyngmn/dsh-bluesky).
+# Bluesky bundle for DSH (@dsh-korean/app-bluesky).
 # It registers eight tools:
 #   bsky_status         who is logged in, and where the session lives
 #   bsky_profile        a profile (yours by default)
@@ -13,7 +13,7 @@
 # (0600); they are never written to the settings profile.
 - insert:
     - id: bluesky
-      name: '@lyngmn/dsh-bluesky'
+      name: '@dsh-korean/app-bluesky'
       config:
         # Leave empty to resolve the PDS from the handle's DID document.
         handle: ''
