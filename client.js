@@ -1107,7 +1107,7 @@ window.__ModuleLoader__.load({
     const MAKER_NS = 'blueskyMaker'
     const MAKER = '이영민 (@LYNGMN)'
     const MAKER_LINKS = [
-      { label: 'GitHub', text: 'github.com/LYNGMN', href: 'https://github.com/LYNGMN' },
+      { label: 'GitHub', text: '@LYNGMN', href: 'https://github.com/LYNGMN' },
       { label: 'X', text: '@LYNGMN', href: 'https://x.com/LYNGMN' },
       { label: 'Bluesky', text: '@dev.youngmin.kr', href: 'https://bsky.app/profile/dev.youngmin.kr' }
     ]

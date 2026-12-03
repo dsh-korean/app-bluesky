@@ -2,6 +2,8 @@
 
 DSH에 블루스카이 도구 9개를 더해요. 앱 비밀번호로 한 번 로그인하면 세션을 이어서 쓰고, 홈 타임라인·알림·프로필·스레드·검색을 읽고, 글·답글·인용·이미지를 미리보기 후 게시해요.
 
+블루스카이·DeepSeek 공식 플러그인이 아니에요.
+
 ## 설치
 
 저장소를 받아 필요한 패키지를 내려받은 뒤 DSH에 붙여요(`dsh`는 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`에 있어요).
@@ -97,14 +99,12 @@ dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
 
 **이영민** (@LYNGMN)
 
-| 어디 | 주소 |
+| 서비스 | 계정 |
 |---|---|
-| GitHub | [github.com/LYNGMN](https://github.com/LYNGMN) |
+| GitHub | [@LYNGMN](https://github.com/LYNGMN) |
 | X | [@LYNGMN](https://x.com/LYNGMN) |
 | Bluesky | [@dev.youngmin.kr](https://bsky.app/profile/dev.youngmin.kr) |
 
 ## 라이선스
 
 MIT. Bluesky 이름과 나비 로고는 Bluesky Social의 것이에요.
-
-블루스카이·DeepSeek 공식 플러그인이 아니에요.
