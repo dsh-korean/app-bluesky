@@ -95,9 +95,16 @@ dsh plugin --profile desktop add link:$HOME/dsh-app-bluesky
 - 이미지 EXIF를 지우지 않아요. 위치 정보가 걱정되면 미리 지운 파일을 넣어 주세요.
 - 미리보기 확인은 도구 설명과 `confirm`으로 강제하지만, AI가 확인 없이 `confirm`을 넣는 것까지 막는 보안 경계는 아니에요.
 
-## 만든이
+## DSH Korean
 
-**이영민** (@LYNGMN)
+| 서비스 | 계정 |
+|---|---|
+| GitHub | [@dsh-korean](https://github.com/dsh-korean) |
+| Discord | |
+
+## 제작자
+
+**이영민** (李榮敏)
 
 | 서비스 | 계정 |
 |---|---|
